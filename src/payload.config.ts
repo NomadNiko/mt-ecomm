@@ -9,6 +9,7 @@ import sharp from 'sharp'
 
 import { Users } from './collections/Users'
 import { Media } from './collections/Media'
+import { resendAdapter } from '@payloadcms/email-resend'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -28,6 +29,11 @@ export default buildConfig({
   },
   db: mongooseAdapter({
     url: process.env.DATABASE_URI || '',
+  }),
+  email: resendAdapter({
+    defaultFromAddress: process.env.RESENT_FROM_EMAIL || 'dev@payloadcms.com',
+    defaultFromName: process.env.RESENT_FROM_NAME || 'Payload CMS',
+    apiKey: process.env.RESEND_API_KEY || '',
   }),
   sharp,
   plugins: [
